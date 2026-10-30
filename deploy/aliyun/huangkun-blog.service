@@ -1,0 +1,17 @@
+[Unit]
+Description=Huang Kun static blog (Nginx)
+After=network.target
+
+[Service]
+Type=forking
+PIDFile=/run/huangkun-blog/nginx.pid
+RuntimeDirectory=huangkun-blog
+ExecStartPre=/usr/sbin/nginx -t -c /etc/huangkun-blog/nginx.conf
+ExecStart=/usr/sbin/nginx -c /etc/huangkun-blog/nginx.conf
+ExecReload=/usr/sbin/nginx -c /etc/huangkun-blog/nginx.conf -s reload
+ExecStop=/bin/kill -s QUIT $MAINPID
+TimeoutStopSec=10
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
